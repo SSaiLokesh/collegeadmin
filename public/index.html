@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusDesk | Management</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">C</span><div><b>CampusDesk</b><small>College workspace</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-view="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-item" data-view="students">♙ <span>Students</span></button>
+    <button class="nav-item" data-view="faculty">♧ <span>Faculty</span></button>
+    <div class="sidebar-note"><b>Simple campus management</b><p>Keep student and faculty records organized in one place.</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><small>COLLEGE ADMINISTRATION</small><h1 id="page-title">Dashboard</h1></div><span class="admin-pill">● Admin workspace</span></header>
+    <section id="dashboard-view" class="view">
+      <div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h2>Welcome to CampusDesk</h2><p>Here is a quick overview of your college records.</p></div><div class="welcome-mark">CD</div></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon blue">♙</span><p>Total students</p><strong id="student-count">—</strong><small>All registered student records</small></article>
+        <article class="stat-card"><span class="stat-icon green">♧</span><p>Total faculty</p><strong id="faculty-count">—</strong><small>All registered faculty records</small></article>
+        <article class="stat-card"><span class="stat-icon purple">✓</span><p>Active students</p><strong id="active-student-count">—</strong><small>Currently active</small></article>
+        <article class="stat-card"><span class="stat-icon orange">✓</span><p>Active faculty</p><strong id="active-faculty-count">—</strong><small>Currently active</small></article>
+      </div>
+      <div class="quick-card"><div><h3>Manage your records</h3><p>Add, search, update, or remove student and faculty information.</p></div><div class="quick-actions"><button class="button primary" data-go="students">Manage students</button><button class="button secondary" data-go="faculty">Manage faculty</button></div></div>
+    </section>
+    <section id="students-view" class="view hidden"><div class="section-head"><div><h2>Students</h2><p>Manage student profiles and academic details.</p></div><button class="button primary" id="add-student">＋ Add student</button></div><div class="toolbar"><input id="student-search" placeholder="Search name, ID, email or department..."><select id="student-status"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ID</th><th>DEPARTMENT</th><th>YEAR</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="student-rows"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table></div></section>
+    <section id="faculty-view" class="view hidden"><div class="section-head"><div><h2>Faculty</h2><p>Manage faculty profiles and department details.</p></div><button class="button primary" id="add-faculty">＋ Add faculty</button></div><div class="toolbar"><input id="faculty-search" placeholder="Search name, ID, email or department..."><select id="faculty-status"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select></div><div class="table-wrap"><table><thead><tr><th>FACULTY</th><th>ID</th><th>DEPARTMENT</th><th>DESIGNATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="faculty-rows"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table></div></section>
+  </main>
+  <dialog id="record-dialog"><form id="record-form"><div class="dialog-head"><div><p class="eyebrow" id="form-eyebrow">NEW RECORD</p><h2 id="form-title">Add student</h2></div><button type="button" class="close" id="close-dialog">×</button></div><div id="form-fields" class="form-grid"></div><p id="form-error" class="form-error"></p><div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancel</button><button class="button primary" type="submit">Save record</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
